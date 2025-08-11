@@ -1,0 +1,415 @@
+{
+  "customers": [
+    {
+      "id": "CUST001",
+      "name": "Schlüter Automodelle",
+      "type": "automotive",
+      "priority": "high",
+      "contact_email": "bestellung@schlueter-auto.de",
+      "typical_products": ["PART_AUTO_001", "PART_AUTO_002"],
+      "contract_terms": {
+        "payment_days": 30,
+        "discount": 0.05
+      }
+    },
+    {
+      "id": "CUST002", 
+      "name": "Henke Kunststoffe",
+      "type": "industrial",
+      "priority": "medium",
+      "contact_email": "anfrage@henke-kunststoff.de",
+      "typical_products": ["PART_PLASTIC_001"],
+      "contract_terms": {
+        "payment_days": 45,
+        "discount": 0.03
+      }
+    },
+    {
+      "id": "CUST003",
+      "name": "Hof Sandering", 
+      "type": "agricultural",
+      "priority": "medium",
+      "contact_email": "info@hof-sandering.de",
+      "typical_products": ["PART_AGRI_001"],
+      "contract_terms": {
+        "payment_days": 30,
+        "discount": 0.02
+      }
+    },
+    {
+      "id": "CUST004",
+      "name": "Tölke Maschinenbau",
+      "type": "industrial",
+      "priority": "high",
+      "contact_email": "service@toelke-maschinen.de",
+      "service_contract": {
+        "response_time_hours": 4,
+        "certification_required": "TOELKE_CERT"
+      }
+    }
+  ],
+
+  "inventory": [
+    {
+      "item_id": "PART_AUTO_001",
+      "name": "Automotive Component A1",
+      "current_stock": 150,
+      "reorder_point": 200,
+      "unit": "pieces",
+      "location": "Lager-A-01"
+    },
+    {
+      "item_id": "PART_PLASTIC_001", 
+      "name": "Industrial Plastic Component",
+      "current_stock": 50,
+      "reorder_point": 100,
+      "unit": "pieces",
+      "location": "Lager-B-02"
+    },
+    {
+      "item_id": "PART_AGRI_001",
+      "name": "Agricultural Component",
+      "current_stock": 200,
+      "reorder_point": 150,
+      "unit": "pieces", 
+      "location": "Lager-C-01"
+    }
+  ],
+
+  "raw_materials": [
+    {
+      "material_id": "POLYMER_PLA",
+      "name": "PLA Polymer Granulat",
+      "current_stock": 5000,
+      "unit": "kg",
+      "cost_per_unit": 3.20,
+      "supplier": "ChemSupply GmbH",
+      "location": "Rohstoff-001"
+    },
+    {
+      "material_id": "STEEL_304",
+      "name": "Stainless Steel 304",
+      "current_stock": 2000,
+      "unit": "kg", 
+      "cost_per_unit": 8.50,
+      "supplier": "MetalWorks AG",
+      "location": "Rohstoff-002"
+    },
+    {
+      "material_id": "ALUMINUM_6061",
+      "name": "Aluminum Alloy 6061",
+      "current_stock": 1500,
+      "unit": "kg",
+      "cost_per_unit": 4.75,
+      "supplier": "AluminiumTech",
+      "location": "Rohstoff-003"
+    }
+  ],
+
+  "bill_of_materials": [
+    {
+      "item_id": "PART_AUTO_001",
+      "materials": [
+        {
+          "material_id": "POLYMER_PLA",
+          "quantity_per_unit": 0.5
+        },
+        {
+          "material_id": "STEEL_304", 
+          "quantity_per_unit": 0.1
+        }
+      ],
+      "production_time_minutes": 15,
+      "machine_required": "MILL_001"
+    },
+    {
+      "item_id": "PART_PLASTIC_001",
+      "materials": [
+        {
+          "material_id": "POLYMER_PLA",
+          "quantity_per_unit": 0.8
+        }
+      ],
+      "production_time_minutes": 12,
+      "machine_required": "INJECTION_001"
+    },
+    {
+      "item_id": "PART_AGRI_001", 
+      "materials": [
+        {
+          "material_id": "ALUMINUM_6061",
+          "quantity_per_unit": 0.3
+        },
+        {
+          "material_id": "STEEL_304",
+          "quantity_per_unit": 0.2
+        }
+      ],
+      "production_time_minutes": 20,
+      "machine_required": "LASER_001"
+    }
+  ],
+
+  "machines": [
+    {
+      "machine_id": "MILL_001",
+      "name": "CNC Milling Machine 1",
+      "status": "operational",
+      "hourly_rate": 45.00,
+      "energy_consumption_kwh": 12.5,
+      "location": "Production Hall A",
+      "current_schedule": [
+        {
+          "order_id": "ORD_SANDERING_001", 
+          "customer": "Hof Sandering",
+          "start_time": "2025-08-12T08:00:00Z",
+          "end_time": "2025-08-15T17:00:00Z",
+          "product": "PART_AGRI_001",
+          "quantity": 400,
+          "priority": "medium"
+        },
+        {
+          "order_id": "ORD_STANDARD_002",
+          "customer": "Various",
+          "start_time": "2025-08-16T08:00:00Z", 
+          "end_time": "2025-08-19T17:00:00Z",
+          "product": "PART_AUTO_001",
+          "quantity": 300,
+          "priority": "low"
+        }
+      ],
+      "next_free_slot": "2025-08-19T17:00:00Z"
+    },
+    {
+      "machine_id": "INJECTION_001",
+      "name": "Injection Molding Machine 1", 
+      "status": "operational",
+      "hourly_rate": 55.00,
+      "energy_consumption_kwh": 18.2,
+      "location": "Production Hall B",
+      "current_schedule": [
+        {
+          "order_id": "ORD_ROUTINE_001",
+          "customer": "Various",
+          "start_time": "2025-08-12T08:00:00Z",
+          "end_time": "2025-08-14T17:00:00Z", 
+          "product": "PART_PLASTIC_001",
+          "quantity": 200,
+          "priority": "low"
+        }
+      ],
+      "next_free_slot": "2025-08-14T17:00:00Z"
+    },
+    {
+      "machine_id": "LASER_001",
+      "name": "Laser Cutting Machine 1",
+      "status": "operational", 
+      "hourly_rate": 75.00,
+      "energy_consumption_kwh": 25.8,
+      "location": "Production Hall C",
+      "current_schedule": [
+        {
+          "order_id": "ORD_PRIORITY_001",
+          "customer": "High Priority Client",
+          "start_time": "2025-08-11T14:00:00Z",
+          "end_time": "2025-08-12T10:00:00Z",
+          "product": "CUSTOM_PART_001", 
+          "quantity": 50,
+          "priority": "high"
+        }
+      ],
+      "next_free_slot": "2025-08-12T10:00:00Z"
+    }
+  ],
+
+  "market_prices": [
+    {
+      "material_id": "POLYMER_PLA",
+      "current_price": 3.45,
+      "currency": "EUR",
+      "price_date": "2025-08-11",
+      "volatility": "high",
+      "trend": "increasing"
+    },
+    {
+      "material_id": "STEEL_304",
+      "current_price": 8.75,
+      "currency": "EUR", 
+      "price_date": "2025-08-11",
+      "volatility": "medium",
+      "trend": "stable"
+    },
+    {
+      "material_id": "ALUMINUM_6061",
+      "current_price": 4.90,
+      "currency": "EUR",
+      "price_date": "2025-08-11",
+      "volatility": "low",
+      "trend": "decreasing"
+    }
+  ],
+
+  "labor_rates": [
+    {
+      "role": "machine_operator",
+      "hourly_rate": 25.00,
+      "overhead_factor": 1.8
+    },
+    {
+      "role": "technician",
+      "hourly_rate": 35.00,
+      "overhead_factor": 1.6
+    },
+    {
+      "role": "quality_control",
+      "hourly_rate": 30.00,
+      "overhead_factor": 1.7
+    }
+  ],
+
+  "service_requests": [
+    {
+      "request_id": "SRV_001",
+      "customer_id": "CUST004",
+      "customer_name": "Tölke Maschinenbau",
+      "priority": "emergency",
+      "description": "Hydraulic system failure on main production line",
+      "certification_required": "TOELKE_CERT",
+      "created_at": "2025-08-11T14:30:00Z",
+      "sla_deadline": "2025-08-11T18:30:00Z",
+      "location": {
+        "address": "Industriestraße 45, 49076 Osnabrück",
+        "latitude": 52.2799,
+        "longitude": 8.0472
+      }
+    }
+  ],
+
+  "technicians": [
+    {
+      "technician_id": "TECH001",
+      "name": "Anna Meyer",
+      "certifications": ["BASIC_CERT", "HYDRAULIC_CERT", "TOELKE_CERT"],
+      "current_location": {
+        "latitude": 52.2500,
+        "longitude": 8.0000,
+        "last_updated": "2025-08-11T14:00:00Z"
+      },
+      "status": "available",
+      "estimated_travel_time_to_toelke": 45
+    },
+    {
+      "technician_id": "TECH002", 
+      "name": "Marcus Schmidt",
+      "certifications": ["BASIC_CERT", "ELECTRICAL_CERT"],
+      "current_location": {
+        "latitude": 52.3700,
+        "longitude": 8.1600,
+        "last_updated": "2025-08-11T14:00:00Z"
+      },
+      "status": "busy",
+      "estimated_travel_time_to_toelke": 95
+    },
+    {
+      "technician_id": "TECH003",
+      "name": "Sarah Weber", 
+      "certifications": ["BASIC_CERT", "MECHANICAL_CERT", "TOELKE_CERT"],
+      "current_location": {
+        "latitude": 52.4100,
+        "longitude": 8.2200,
+        "last_updated": "2025-08-11T14:00:00Z"
+      },
+      "status": "available",
+      "estimated_travel_time_to_toelke": 120
+    }
+  ],
+
+  "spare_parts": [
+    {
+      "part_id": "HYDRAULIC_PUMP_001",
+      "name": "Hydraulic Pump Type A",
+      "current_stock": 3,
+      "location": "Service-Lager-001",
+      "compatible_machines": ["TOELKE_MACHINE_TYPE_A"],
+      "unit_cost": 450.00
+    },
+    {
+      "part_id": "HYDRAULIC_SEAL_KIT",
+      "name": "Hydraulic Seal Kit",
+      "current_stock": 15,
+      "location": "Service-Lager-002", 
+      "compatible_machines": ["TOELKE_MACHINE_TYPE_A", "TOELKE_MACHINE_TYPE_B"],
+      "unit_cost": 89.50
+    }
+  ],
+
+  "energy_consumption_data": [
+    {
+      "machine_id": "LASER_001",
+      "hour": "15:00-16:00",
+      "consumption_kwh": 25.8,
+      "cost_per_kwh": 0.32
+    },
+    {
+      "machine_id": "LASER_001", 
+      "hour": "16:00-17:00",
+      "consumption_kwh": 25.8,
+      "cost_per_kwh": 0.32
+    },
+    {
+      "machine_id": "LASER_001",
+      "hour": "17:00-18:00", 
+      "consumption_kwh": 25.8,
+      "cost_per_kwh": 0.32
+    },
+    {
+      "machine_id": "INJECTION_001",
+      "hour": "15:00-16:00",
+      "consumption_kwh": 18.2,
+      "cost_per_kwh": 0.32
+    },
+    {
+      "machine_id": "MILL_001",
+      "hour": "15:00-16:00", 
+      "consumption_kwh": 12.5,
+      "cost_per_kwh": 0.32
+    }
+  ],
+
+  "production_schedules": {
+    "current_total_energy_15_18": 197.1,
+    "target_reduction_percent": 15,
+    "target_energy_15_18": 167.5,
+    "alternative_schedules": [
+      {
+        "schedule_id": "MORNING_SHIFT",
+        "description": "Move all laser cutting to morning hours",
+        "energy_15_18": 155.2,
+        "total_delay_minutes": 240,
+        "feasibility": "poor"
+      },
+      {
+        "schedule_id": "INTERLEAVED", 
+        "description": "Interleave high and low energy tasks",
+        "energy_15_18": 165.8,
+        "total_delay_minutes": 25,
+        "feasibility": "excellent"
+      }
+    ]
+  },
+
+  "quote_templates": [
+    {
+      "template_id": "STANDARD_QUOTE",
+      "company_header": "APIOS Fertigungstechnik GmbH",
+      "validity_days": 48,
+      "terms": "Zahlung binnen 30 Tagen ohne Abzug"
+    }
+  ],
+
+  "system_settings": {
+    "current_datetime": "2025-08-11T15:00:00Z",
+    "default_margin_percent": 25,
+    "emergency_response_time_hours": 4
+  }
+}
